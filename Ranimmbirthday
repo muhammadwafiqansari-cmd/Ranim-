@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beloved Ranim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:italic,wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-soft: #fff1f2;
+            --pink-primary: #fb7185;
+            --pink-deep: #e11d48;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pink-soft);
+            font-family: 'Montserrat', sans-serif;
+            color: #4c0519;
+            overflow-x: hidden;
+        }
+
+        .cursive { font-family: 'Dancing Script', cursive; }
+        .serif { font-family: 'Playfair Display', serif; }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 24px;
+            z-index: 100;
+            pointer-events: none;
+            animation: floatUp 6s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .memory-card {
+            background: white;
+            padding: 12px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(225, 29, 72, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fdf2f8;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay">
+        <div class="text-7xl mb-6 animate-bounce">💖</div>
+        <h1 class="cursive text-5xl mb-4">Happy Birthday Ranim</h1>
+        <p class="mb-8 opacity-90 text-center px-6 serif italic text-xl">"A special surprise for my amazing wife..."</p>
+        <button onclick="unlockCelebration()" class="bg-white text-pink-600 px-12 py-4 rounded-full font-bold text-xl shadow-2xl hover:bg-pink-50 transition-all transform hover:scale-110 active:scale-95">
+            Tap to Open Surprise 🎁
+        </button>
+    </div>
+
+    <!-- Romantic Piano Background Music -->
+    <audio id="birthday-music" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/02/07/audio_64b0f02e6d.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-control">
+        <!-- Optional: User can upload their own song -->
+        <label for="music-upload" class="bg-white/80 backdrop-blur p-2 rounded-full cursor-pointer shadow-md text-xs text-pink-500 font-bold border border-pink-200">
+            Change Song 🎵
+            <input type="file" id="music-upload" accept="audio/*" class="hidden" onchange="handleMusicUpload(event)">
+        </label>
+    </div>
+
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-gradient-to-b from-rose-50 to-pink-100 relative">
+        <div class="space-y-6">
+            <p class="text-pink-500 font-bold tracking-[0.3em] uppercase animate-pulse">To My Beloved Wife</p>
+            <h1 class="cursive text-7xl md:text-9xl text-pink-600 leading-tight drop-shadow-sm">
+                Ranim
+            </h1>
+            <p class="serif text-2xl md:text-3xl text-pink-400 italic">"Wallahi everything changed since you came into my life..."</p>
+            <div class="pt-10">
+                <div class="animate-bounce text-pink-300 text-4xl">♥</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="cursive text-5xl md:text-6xl text-center text-pink-600 mb-20">Our Beautiful Memories</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-3ec899d9-060f-4d15-9527-162d1027513e" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">My Whole Heart</p></div>
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-c6384b9a-cfef-4e14-a010-d5e7909fa5ad" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">My Favorite Person</p></div>
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-92ab0645-1053-4780-83ad-068e69a956a5" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">Best Friend Forever</p></div>
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-1c67bd66-083a-4198-af04-d28ca32d0c85" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">Most Amazing Person</p></div>
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-505515b0-9421-4931-867f-2b0ab954a99a" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">Blessed By Allah</p></div>
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-07beb5f6-4020-44d4-89ce-23f43eddcd26" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">My Soulmate</p></div>
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-cceafc94-47c2-42a4-8cae-10beecb60a2a" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">I Love You So Much</p></div>
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-f67f8bfb-06c7-4ffc-a6bb-7d0655456ab5" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">The Most Beautiful</p></div>
+                <div class="fade-in memory-card"><div class="img-container"><img src="uploaded:image.png-06aee8a7-174f-4d96-9e7a-ca04176a674b" alt="Memory"></div><p class="cursive text-2xl text-center text-pink-500 mt-5">Forever Yours</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-rose-50">
+        <div class="max-w-4xl mx-auto bg-white p-12 md:p-20 rounded-[60px] shadow-2xl border-t-8 border-pink-500 relative">
+            <h3 class="cursive text-5xl text-pink-600 mb-12 text-center">To Ranim, From My Heart</h3>
+            <div class="space-y-8 text-gray-800 leading-relaxed text-lg md:text-xl italic serif text-center">
+                <p>Happy birthday to my beloved wife ranim may Allah bless you and make you happy in life and always just wanna tell you something from my heart that always kept me from you to say this so yeah today is the day that I could express my true feelings for you.</p>
+                <p>ranim your the most amazing person I have ever ever met in my life you always makes me so feel better and make my heart blessed a lot your existence makes me stronger and feel better since ever you came into my life wallah everything changed I can’t express how much I love you so much I would even definitely give you my whole heart to your hands and keep me safe in ur soul.</p>
+                <p>Wallahi I pray to Allah that I marry you and just make my life better and best with you , your my favorite person in the universe and your my best friend forever and every universe of us ml I really appreciate everything that you do for me and wallah your heart my life my soul I am most thankful to meet you and how blessed I’m in life I could literally flex the whole world and say my Girlfriend is the best.</p>
+                <p>I wish there are people same like you to experience someone like you to feel how lucky I am, you always made me happy and always keep me safe like a mother to me , always tells my mistake and be mad at me wallah I really appreciate and wallah thank you so much so so much , and your the most beautiful woman in my entire life and I love you so much more than anyone.</p>
+                <p>I just wanna say that you will be one of my best memories ever I hope you stay forever in my heart and my whole life so yeah my love happiest birthday to you and enjoy your day ml may Allah make you more smiles and laughter and happiness in life inshallah ❤️❤️</p>
+            </div>
+            <div class="mt-16 text-center"><p class="cursive text-4xl text-pink-500">Yours Forever ❤️</p></div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-pink-300 font-semibold uppercase tracking-widest">
+        Happy Birthday Ranim &bull; Insh'Allah
+    </footer>
+
+    <script>
+        const music = document.getElementById('birthday-music');
+
+        function unlockCelebration() {
+            document.getElementById('start-overlay').style.opacity = '0';
+            setTimeout(() => { document.getElementById('start-overlay').style.visibility = 'hidden'; }, 1000);
+            music.play().catch(e => console.log("Music blocked"));
+            setInterval(createHeart, 500);
+        }
+
+        function handleMusicUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                music.src = url;
+                music.play();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['❤️', '💖', '💕', '✨', '🌸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
+
